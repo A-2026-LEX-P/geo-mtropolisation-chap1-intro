@@ -1,5 +1,5 @@
 // Les dix quartiers retenus pour l'activité. Les données détaillées sont dans neighborhoods.js.
-export const properties = [
+export const districts = [
   {
     "id": "A",
     "city": "Paris 6e",
