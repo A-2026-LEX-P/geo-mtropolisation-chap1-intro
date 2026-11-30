@@ -1,0 +1,38 @@
+MISE A JOUR - VERSION RECENTREE SUR LES QUARTIERS
+
+Cette version transforme l'activite : les eleves conseillent desormais un QUARTIER parmi les dix territoires etudies, et non un logement particulier.
+
+MODIFICATIONS PEDAGOGIQUES
+- Suppression de l'onglet « Les logements » et de la logique de catalogue de biens immobiliers.
+- Creation de l'espace « Les quartiers », avec une carte-photo, un prix au m² lorsqu'il est indique dans le dossier, et l'ouverture du dossier documentaire.
+- Le comparateur porte desormais sur les quartiers. Il propose plusieurs criteres geographiques (type d'espace, population/densite, prix au m², transports, ecoles, commerces, espaces verts, culture, atouts et limites).
+- Suppression des messages qui indiquaient explicitement si un bien etait compatible ou non avec les criteres du client. L'interpretation revient aux eleves.
+- La page d'accueil explicite la mission et l'objectif : comprendre les fonctions metropolitaines de Paris a travers des cas concrets.
+- Le courriel indique clairement qu'il s'agit d'un modele a suivre. Il invite les eleves a inventer un nom d'agence et a construire une argumentation appuyee sur les dossiers et les photographies des paysages urbains.
+
+CARTE
+- Affichage des dix quartiers (reperes A a J).
+- Affichage des lieux de travail des cinq clients.
+- Ajout de plusieurs axes de RER, metro, Transilien et tramway, avec des tracés volontairement schematiques.
+- Ajout de deux fonds cartographiques selectionnables (Esri et CARTO) afin de disposer d'une alternative si un fournisseur de tuiles est inaccessible.
+- Les positions du college parisien de Julien et du plateau de Saclay sont indicatives, car le dossier ne donne pas d'adresse exacte.
+
+IMAGES
+Les chemins des images utilisent maintenant import.meta.env.BASE_URL, afin de fonctionner avec le chemin de base du projet GitHub Pages. Le portrait Hugo est present dans public/images/clients/hugo.png et son chemin est utilise depuis families.js.
+
+FICHIERS PRINCIPAUX MODIFIES
+- src/App.jsx
+- src/components/MapView.jsx
+- src/data/districts.js (liste des dix quartiers, sans loyers ni surfaces de biens)
+- src/data/families.js (libelles de budget reformules)
+- src/index.css
+
+INSTALLATION
+1. Sauvegarder l'ancien dossier du projet.
+2. Remplacer le contenu du projet par cette version.
+3. Dans un terminal ouvert a la racine du projet : npm install
+4. Pour tester : npm run dev
+5. Pour verifier la production : npm run build
+
+REMARQUE TECHNIQUE
+La syntaxe JavaScript/JSX des fichiers sources a ete verifiee. La compilation Vite complete n'a pas pu etre executee ici, car l'installation des dependances npm a depasse le delai disponible. La carte et ses fonds cartographiques necessitent une connexion internet.
