@@ -515,3 +515,373 @@ Votre équipe d'agents immobiliers`
     </div>
   );
 }
+function LandingPage() {
+  const [selected, setSelected] = useState("camille-julien");
+  const [copied, setCopied] = useState(false);
+
+  const link = `${window.location.origin}${window.location.pathname}?client=${selected}`;
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+    } catch {
+      window.prompt("Copiez ce lien :", link);
+    }
+  }
+
+  return (
+    <div className="landing">
+      <header className="landing-header">
+        <Building2 size={30} />
+        <span>AGENCE MÉTROPOLE</span>
+      </header>
+
+      <div className="landing-content">
+        <span className="eyebrow">MISSION GÉOGRAPHIQUE</span>
+
+        <h1>Agent immobilier : trouver sa place dans la métropole parisienne</h1>
+
+        <p className="landing-intro">
+          Votre agence recherche un logement adapté aux besoins
+          de ses clients. À vous d'étudier les territoires,
+          les mobilités et les inégalités socio-spatiales.
+        </p>
+
+        <div className="teacher-panel">
+          <h2>Espace enseignant</h2>
+
+          <p>
+            Sélectionnez le client attribué à un groupe.
+            Le lien généré ouvrira directement sa mission.
+          </p>
+
+          <div className="family-grid">
+            {families.map((family) => (
+              <button
+                key={family.id}
+                className={`family-option ${selected === family.id ? "active" : ""}`}
+                onClick={() => {
+                  setSelected(family.id);
+                  setCopied(false);
+                }}
+              >
+                <img src={family.image} alt="" />
+                <strong>{family.name}</strong>
+                <small>Budget : {family.budget} €</small>
+              </button>
+            ))}
+          </div>
+
+          <div className="generated-link">
+            <label>Lien de la mission attribuée</label>
+            <input readOnly value={link} />
+
+            <button
+              className="button button-primary full"
+              onClick={copyLink}
+            >
+              <Copy size={17} />
+              {copied ? "Lien copié" : "Copier le lien du groupe"}
+            </button>
+          </div>
+        </div>
+
+        <div className="landing-note">
+          <strong>Fonctionnement :</strong> l'enseignant transmet
+          le lien au groupe. Les élèves accèdent directement
+          au profil qui leur a été attribué.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PageHeading({ title, subtitle }) {
+  return (
+    <div className="page-heading">
+      <span className="eyebrow">ESPACE DE TRAVAIL</span>
+      <h1>{title}</h1>
+      <p>{subtitle}</p>
+    </div>
+  );
+}
+
+function MissionPage({ family }) {
+  return (
+    <section>
+      <PageHeading
+        title={`Bienvenue, équipe immobilière !`}
+        subtitle="Découvrez votre client et préparez votre mission."
+      />
+
+      <div className="mission-banner">
+        <div>
+          <span className="eyebrow">VOTRE CLIENT</span>
+          <h2>{family.name}</h2>
+          <p>{family.composition}</p>
+        </div>
+
+        <img src={family.image} alt={family.name} />
+      </div>
+
+      <div className="profile-grid">
+        <div className="profile-stat">
+          <span>Budget maximal</span>
+          <strong>{family.budget} €</strong>
+          <small>Par mois</small>
+        </div>
+
+        <div className="profile-stat">
+          <span>Revenu mensuel</span>
+          <strong>{family.income} €</strong>
+          <small>Scénario fictif</small>
+        </div>
+
+        <div className="profile-stat">
+          <span>Chambres souhaitées</span>
+          <strong>{family.bedrooms}</strong>
+          <small>Minimum recherché</small>
+        </div>
+      </div>
+
+      <div className="content-card">
+        <h2>Les lieux de travail</h2>
+
+        {family.jobs.map((job) => (
+          <div className="job-line" key={job.person}>
+            <strong>{job.person}</strong>
+            <span>{job.profession}</span>
+            <span>{job.workplace}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mission-columns">
+        <div className="content-card">
+          <h2>Les besoins scolaires</h2>
+          {family.schoolNeeds.length ? (
+            <ul>
+              {family.schoolNeeds.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>Pas de besoin scolaire particulier.</p>
+          )}
+        </div>
+
+        <div className="content-card">
+          <h2>Loisirs et équipements</h2>
+          <ul>
+            {family.leisureNeeds.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="content-card">
+        <h2>Contraintes de mobilité</h2>
+        <ul>
+          {family.mobility.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="content-card">
+        <h2>Vos attentes</h2>
+        <ul>
+          {family.expectations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="question-card">
+        <span>VOTRE PROBLÉMATIQUE GÉOGRAPHIQUE</span>
+        <h2>{family.question}</h2>
+        <p>
+          Fonction métropolitaine étudiée :
+          <strong> {family.function}</strong>
+        </p>
+      </div>
+
+      <div className="notice">
+        <strong>Votre mission :</strong> trouver un logement
+        réellement adapté à votre client, en prenant en compte
+        son budget, sa vie quotidienne et ses déplacements.
+        Un logement financièrement accessible mais inadapté
+        à la composition du foyer ne constitue pas une bonne
+        recommandation.
+      </div>
+    </section>
+  );
+}
+
+function ComparisonRow({
+  label,
+  items,
+  field,
+  suffix = "",
+  render
+}) {
+  return (
+    <tr>
+      <th>{label}</th>
+
+      {items.map((item) => (
+        <td key={item.id}>
+          {render
+            ? render(item)
+            : `${item[field]}${suffix}`}
+        </td>
+      ))}
+    </tr>
+  );
+}
+
+function PropertyModal({
+  property,
+  family,
+  suitable,
+  onClose,
+  onCompare
+}) {
+  return (
+    <div
+      className="modal-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="property-modal">
+        <div className="modal-header">
+          <div>
+            <span className="eyebrow">
+              LOGEMENT {property.id}
+            </span>
+            <h2>{property.city}</h2>
+          </div>
+
+          <button
+            className="icon-button"
+            onClick={onClose}
+            aria-label="Fermer"
+          >
+            <X />
+          </button>
+        </div>
+
+        <div className="modal-photo">
+          {property.image ? (
+            <img src={property.image} alt={property.city} />
+          ) : (
+            <div className="photo-placeholder">
+              Photographie du logement à intégrer
+            </div>
+          )}
+        </div>
+
+        <div className="notice">
+          Logement de simulation pédagogique.
+          Le loyer et les caractéristiques ne constituent
+          pas une annonce immobilière réelle.
+        </div>
+
+        <div className="property-details-grid">
+          <div>
+            <span>Loyer mensuel</span>
+            <strong>{property.rent} €</strong>
+          </div>
+          <div>
+            <span>Surface</span>
+            <strong>{property.surface} m²</strong>
+          </div>
+          <div>
+            <span>Chambres</span>
+            <strong>{property.bedrooms}</strong>
+          </div>
+        </div>
+
+        <h3>Localisation et paysage urbain</h3>
+        <p>{property.address}</p>
+        <p>{property.landscape}</p>
+
+        <h3>Équipements et services</h3>
+        <ul>
+          {property.features.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+
+        <h3>Transports</h3>
+        <ul>
+          {property.transport.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+
+        <h3>Accès aux lieux de travail</h3>
+        <ul>
+          {property.workAccess.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+
+        <h3>Votre client : {family.name}</h3>
+
+        <div className={suitable ? "fit-good" : "fit-warning"}>
+          {suitable
+            ? "Le logement respecte les critères minimaux de budget et de chambres renseignés."
+            : "Attention : ce logement ne respecte pas tous les critères minimaux de budget ou de capacité du foyer."}
+        </div>
+
+        <p className="muted">
+          Cette vérification ne remplace pas une étude des
+          déplacements, des équipements et des besoins précis.
+        </p>
+
+        <h3>Sources documentaires</h3>
+
+        <div className="source-links">
+          {property.sources.map((url) => (
+            <a
+              key={url}
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <ExternalLink size={14} />
+              {new URL(url).hostname}
+            </a>
+          ))}
+
+          <a
+            href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(property.address)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Localiser le quartier
+          </a>
+
+          <a
+            href={`https://www.education.gouv.fr/annuaire?keywords=${encodeURIComponent(property.city)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Rechercher les établissements scolaires
+          </a>
+        </div>
+
+        <button
+          className="button button-primary full"
+          onClick={onCompare}
+        >
+          Ajouter au comparateur
+        </button>
+      </div>
+    </div>
+  );
+}
