@@ -163,3 +163,81 @@ button {
     height: 220px;
   }
 }
+
+.intro {
+  color: #73736a;
+  margin-top: -20px;
+  margin-bottom: 30px;
+}
+
+.client-card {
+  cursor: pointer;
+}
+
+.client-card.selected {
+  border: 2px solid #9a7452;
+}
+
+.discover {
+  display: inline-block;
+  margin-top: 15px;
+  color: #9a7452;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.detail-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 25px;
+}
+
+.detail-card {
+  background: #fffdf9;
+  border: 1px solid #e8e0d4;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(67, 57, 43, 0.07);
+}
+
+.detail-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #39463d;
+}
+
+.detail-card h3 {
+  color: #9a7452;
+  margin-top: 30px;
+}
+
+.detail-card p {
+  line-height: 1.8;
+  color: #73736a;
+}
+
+.close-button {
+  float: right;
+  background: #eee9df;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  cursor: pointer;
+  color: #39463d;
+}
+
+.next-step {
+  background: #e9eee6;
+  color: #526c53;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 30px;
+  line-height: 1.6;
+}
+
+.footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #888477;
+  font-size: 13px;
+}
